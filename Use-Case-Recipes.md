@@ -5,13 +5,13 @@ Here are some ideas for how your institution might use this software.
 > I want to make available an OAI-PMH metadata provider via ResourceSync. My OAI-PMH provider's base URL is `http://example.com/oai/provider`. I will host the ResourceSync sitemap documents at `http://test.com` with the Apache 2 HTTP Server. The collection's setSpec is `testcol` and the records are MODS XML. I want ResourceSync documents for this collection be available at `http://test.com/resourcesync/testcol/`. This is my first time generating RS documents for this collection.
 
 ```bash
-sudo python3 oaipmh-rs-src.py http://test.com apache http://example.com/oai/provider mods resourcelist testcol
+sudo python3 rs-oaipmh-src.py http://test.com apache http://example.com/oai/provider mods resourcelist testcol
 ```
 
 > Same as above, but I made changes to one or more records in `testcol` (i.e., RS documents already exist for this collection).
 
 ```bash
-sudo python3 oaipmh-rs-src.py http://test.com apache http://example.com/oai/provider mods new_changelist testcol
+sudo python3 rs-oaipmh-src.py http://test.com apache http://example.com/oai/provider mods inc_changelist testcol
 ```
 
 # I am a content aggregator
@@ -21,5 +21,5 @@ sudo python3 oaipmh-rs-src.py http://test.com apache http://example.com/oai/prov
 ```
 # /etc/crontab
 ...
-0 2 * * 0 root python3 oaipmh-rs-dest.py /my/tiny/db.json http://example.com/solr/resourcesync
+0 2 * * 0 root python3 rs-oaipmh-dest.py /my/tiny/db.json http://example.com/solr/resourcesync
 ```
