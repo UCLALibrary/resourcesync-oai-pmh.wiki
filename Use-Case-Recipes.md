@@ -2,7 +2,7 @@ Here are some ideas for how your institution might use this software.
 
 # Content provider (source)
 
-Each set of resources to be made available for discovery via ResourceSync needs to be processed with `rs_oaipmh_src.py`. The only prerequisite for success is that those resources are already made available for discovery via OAI-PMH.
+Each set of resources to be made available for discovery via ResourceSync needs to be processed with `rs_oaipmh_src.py`. The only requirement is that those resources are already made available for discovery via OAI-PMH.
 
 A real world example:
 - your OAI-PMH provider's base URL is `http://example.com/oai/provider`
@@ -14,7 +14,7 @@ A real world example:
 The very first time you process this collection, you generate a `resourcelist`:
 
 ```bash
-sudo python3 rs-oaipmh-src.py single http://test.com apache http://example.com/oai/provider mods resourcelist testcol
+sudo python3 rs_oaipmh_src.py single http://test.com apache http://example.com/oai/provider mods resourcelist testcol
 ```
 
 A couple of notes:
@@ -25,7 +25,7 @@ A couple of notes:
 Whenever changes are made to resources (records) in this collection, you need to create (or update) an `inc_changelist` (incremental changelist):
 
 ```bash
-sudo python3 rs-oaipmh-src.py single http://test.com apache http://example.com/oai/provider mods inc_changelist testcol
+sudo python3 rs_oaipmh_src.py single http://test.com apache http://example.com/oai/provider mods inc_changelist testcol
 ```
 
 If you have many collections to generate ResourceSync documents for, you can use the `multi` subcommand, passing it a CSV file with the parameters for each collection:
