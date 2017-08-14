@@ -1,6 +1,6 @@
 # rs_oaipmh_src.py
 
-In order to use the `multi` sub-command, add a row for each collection to the template `collections.csv`. For a description of what should go in each field, see the "positional arguments" and "optional arguments" sections of the following command's output:
+In order to use the `multi` sub-command, add a row for each collection to the template `rs_oaipmh_src_collections.csv`. For a description of what should go in each field, see the "positional arguments" and "optional arguments" sections of the following command's output:
 ```bash
 python3 rs_oaipmh_src.py multi --help
 ```
