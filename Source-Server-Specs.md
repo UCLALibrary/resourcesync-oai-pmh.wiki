@@ -1,8 +1,10 @@
-# OS
+# Source Server Specs
 
-The code used to generate ResourceSync documents (`rs_oaipmh_src.py`) has only been tested on Linux-based operating systems; therefore, one of those is the recommended platform for running that code.
+If you're generating ResourceSync documents, we recommend a server that conforms to the following guidelines.
 
-# Specs, Qualitatively
+## OS
+
+`rs_oaipmh_src.py` has only been tested on Linux-based operating systems, so use one of those for best results. The particular flavor shouldn't matter; we've tested on Ubuntu 16.04 and RHEL 6.9.
 
 ## Disk
 
@@ -10,18 +12,6 @@ The amount of persistent storage (disk) required depends on:
 - the number of collections you have,
 - the number of items per collection (affects the size of ResourceLists), and
 - the number of resources that are expected to be created/updated/deleted (affects the size of ChangeLists).
-
-## Memory
-
-The amount of memory required depends on:
-- whatever minimum that is required by your web server, and
-- the requirements of the [`py-resourcesync`](https://github.com/resourcesync/py-resourcesync) library (for which no official metrics have been made publicly available at this time, unfortunately).
-
-# Specs, Quantitatively
-
-To get a feel for some numbers, we've done some tests on a couple sample collections.
-
-## Disk
 
 Our first test collection's ResourceList and ChangeList, each with 5000 entries, both came out to no more than 1.5 MiB (so, 300 B per entry). You can estimate your usage a couple of different ways:
 
@@ -57,4 +47,8 @@ You can expect the size of ResourceLists and ChangeLists to grow linearly with t
 
 ## Memory
 
-We also have profiled an invocation of `rs_oaipmh_src.py` for ResourceList generation on a collection with 50000 resources, and the memory usage peaked at just under 100 MiB. We expect memory usage to grow linearly with the number of resources, but this has not yet been verified.
+The amount of memory required depends on:
+- whatever minimum that is required by your web server, and
+- the requirements of the [`py-resourcesync`](https://github.com/resourcesync/py-resourcesync) library (for which no official metrics have been made publicly available at this time, unfortunately).
+
+We have profiled an invocation of `rs_oaipmh_src.py` for ResourceList generation on a collection with 50000 resources, and the memory usage peaked at just under 100 MiB. We expect memory usage to grow linearly with the number of resources, but this has not yet been verified.
