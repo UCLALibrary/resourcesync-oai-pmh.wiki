@@ -1,3 +1,5 @@
 Welcome to the resourcesync-oai-pmh wiki!
 
-See [Use Case Recipes](Use-Case-Recipes) for example use cases of this software.
+- See [Source Server Specs](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Source-Server-Specs) for specifications of the server that content providers will use to make their resources discover-able via ResourceSync.
+- See [Table Schemas] for some info on setting up 1) the source-side CSV file for running `multi` commannds (optional) and 2) the destination-side database.
+- See [Use Case Recipes](Use-Case-Recipes) for example usage of this software.
