@@ -23,25 +23,35 @@ To get a feel for some numbers, we've done some tests on a couple sample collect
 
 ## Disk
 
-Our first test collection's ResourceList and ChangeList, each with 5000 entries, both came out to no more than 1.5 MiB (so, 300 B per entry). So, use this formula to calculate your institution's requirements:
+Our first test collection's ResourceList and ChangeList, each with 5000 entries, both came out to no more than 1.5 MiB (so, 300 B per entry). You can estimate your usage a couple of different ways:
 
-*MIN_NUM_OF_BYTES* =
+### A Rough Estimate
+
+If you are able to estimate the average number of resources per collection and the average number of anticipated changes per collection, use this formula to calculate your institution's requirements:
+
+*<MIN_NUM_OF_BYTES>* = (*<NUM_RESOURCES_COLLECTION_AVG>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_AVG>*) * *<NUM_COLLECTIONS>* * 300 B
+
+### A Closer Estimate
+
+If you have more fine-grained information about your collections, use this formula:
+
+*<MIN_NUM_OF_BYTES>* =
 
 (
 
-&nbsp;&nbsp;(*NUM_RESOURCES_COLLECTION_1* + *NUM_ANTICIPATED_CHANGES_COLLECTION_1*) +
+&nbsp;&nbsp;(*<NUM_RESOURCES_COLLECTION_1>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_1>*) +
 
-&nbsp;&nbsp;(*NUM_RESOURCES_COLLECTION_2* + *NUM_ANTICIPATED_CHANGES_COLLECTION_2*) +
+&nbsp;&nbsp;(*<NUM_RESOURCES_COLLECTION_2>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_2>*) +
 
 &nbsp;&nbsp;...
 
-&nbsp;&nbsp;(*NUM_RESOURCES_COLLECTION_N* + *NUM_ANTICIPATED_CHANGES_COLLECTION_N*)
+&nbsp;&nbsp;(*<NUM_RESOURCES_COLLECTION_N>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_N>*)
 
 ) * 300 B
 
 where:
-- *NUM_RESOURCES_COLLECTION_i* is the number of resources that *collection<sub>i</sub>* has when its ResourceList is generated for the first (and only) time, and
-- *NUM_ANTICIPATED_CHANGES_COLLECTION_i* is the number of total anticipated changes (create/update/delete) for this collection from the time the ResourceList is generated until the end of time.
+- *<NUM_RESOURCES_COLLECTION_i>* is the number of resources that *collection<sub>i</sub>* has when its ResourceList is generated for the first (and only) time, and
+- *<NUM_ANTICIPATED_CHANGES_COLLECTION_i>* is the number of total anticipated changes (create/update/delete) for this collection from the time the ResourceList is generated until the end of time.
 
 You can expect the size of ResourceLists and ChangeLists to grow linearly with the number of entries in them.
 
