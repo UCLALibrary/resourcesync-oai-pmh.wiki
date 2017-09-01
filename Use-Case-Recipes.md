@@ -51,7 +51,7 @@ A couple points of clarification:
 - ChangeList generation may be scheduled regularly, with `cron` for example.
 - If you're hosting with either Tomcat 7 or Apache 2 (with document roots set to `/usr/share/tomcat/webapps/default` and `/var/www/html`, respectively), you can use `tomcat` or `apache` for the `resourcesync-server-document-root` parameter; otherwise, you must explicitly specify the server's document root directory (e.g., for Tomcat 6, it would be `/usr/local/tomcat6/webapps/default`).
 - On OAI-PMH base URLs:
-  - Some institutions have a different base URL for different collections (e.g., `http://example.com/collection1/oai/provider`, `http://example.com/collection1/oai/provider`, etc.), and `ListRecords` and `ListIdentifiers` requests may not require any `set` query paramater. In that case, when invoking `rs_oaipmh_src.py`:
+  - Some institutions have a different base URL for different collections (e.g., `http://example.com/abc/oai/provider`, `http://example.com/def/oai/provider`, etc.), and `ListRecords` and `ListIdentifiers` requests may not require any `set` query paramater. In that case, when invoking `rs_oaipmh_src.py`:
     - If using `single` mode, the `--no-set-param` flag must be passed on the command line.
     - Otherwise (using `multi` mode), the `no-set-param` column for such collections must NOT be empty (put anything you want in the column, except a string containing a `,`).
   - Otherwise, your institution has one base URL for all collections. When invoking `rs_oaipmh_src.py`:
