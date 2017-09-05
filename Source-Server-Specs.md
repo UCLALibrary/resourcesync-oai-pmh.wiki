@@ -1,6 +1,6 @@
 # Source Server Specs
 
-If you're generating ResourceSync documents, we recommend a server that conforms to the following guidelines. The server can be dedicated specifically for this software or it can be an existing server that is already running other software.
+If you're generating ResourceSync documents, we recommend a server that conforms to the following guidelines; it can either be a new machine dedicated specifically for this project or it can be an existing machine that is already serving other purposes.
 
 ## OS
 
