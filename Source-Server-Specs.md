@@ -15,7 +15,7 @@ The amount of persistent storage (disk) required depends on:
 - the number of items per collection (affects the size of ResourceLists), and
 - the number of resources that are expected to be created/updated/deleted (affects the size of ChangeLists).
 
-Our first test collection's ResourceList and ChangeList, each with 5000 entries, both came out to no more than 1.5 MiB (so, 300 B per entry). You can estimate your usage a couple of different ways:
+Our first test collection's ResourceList and ChangeList (containing 5000 entries each) came out to no more than 1.5 MiB each (so, 300 B per entry). You can estimate your usage a couple of different ways:
 
 ### A Rough Estimate
 
