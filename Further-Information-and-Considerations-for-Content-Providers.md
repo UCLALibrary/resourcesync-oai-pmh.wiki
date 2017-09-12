@@ -1,10 +1,10 @@
 # High-level architecture
 
 The software for content providers is structured in the following way:
-- `rs_oaipmh_src.py` - a single Python script with dependencies, the majority of which are installed via Pip
+- `source.py` - a single Python script with dependencies, the majority of which are installed via Pip
   - the script may optionally be scheduled to be run via `cron`, for example
-- `rs_oaipmh_src.ini` - general configuration options for the script
-- `rs_oaipmh_src_logging.ini` - logging configuration options
+- `source.ini` - general configuration options for the script
+- `source_logging.ini` - logging configuration options
 
 # High-level description
 
@@ -31,7 +31,7 @@ The only exception is the primary dependency for content aggregators (py-resourc
 
 # Target Audience and expected input
 
-For content aggregators, the target audience (indented user) of the software is the administrator of a system that is to become a resourcesync hosting server. For example usage, see https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes; for detailed usage, please download the software, install dependencies, and run `python3 rs_oaipmh_src.py --help`.
+For content aggregators, the target audience (indented user) of the software is the administrator of a system that is to become a resourcesync hosting server. For example usage, see https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes; for detailed usage, please download the software, install dependencies, and run `python3 source.py --help`.
 
 # Destination and expected output
 
