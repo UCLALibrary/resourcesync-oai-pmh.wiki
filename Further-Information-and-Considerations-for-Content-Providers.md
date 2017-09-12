@@ -1,6 +1,6 @@
 # High-level architecture
 
-The [software for content providers](resourcesync_oai_pmh/source) is structured in the following way:
+The software for content providers is structured in the following way:
 - `source.py` - a single Python script with dependencies, the majority of which are installed via Pip
   - the script may optionally be scheduled to be run via `cron`, for example
 - `source.ini` - general configuration options for the script
