@@ -6,7 +6,7 @@ The generated ResourceSync documents may even be hosted on the same server as yo
 
 ## OS
 
-`rs_oaipmh_src.py` has only been tested on Linux-based operating systems, so use one of those for best results. The particular flavor shouldn't matter; we've tested on Ubuntu 16.04 and RHEL 6.9.
+`source.py` has only been tested on Linux-based operating systems, so use one of those for best results. The particular flavor shouldn't matter; we've tested on Ubuntu 16.04 and RHEL 6.9.
 
 ## Disk
 
@@ -53,4 +53,4 @@ The amount of memory required depends on:
 - whatever minimum that is required by your web server, and
 - the requirements of the [`py-resourcesync`](https://github.com/resourcesync/py-resourcesync) library (for which no official metrics have been made publicly available at this time, unfortunately).
 
-We have profiled an invocation of `rs_oaipmh_src.py` for ResourceList generation on a collection with 50000 resources, and the memory usage peaked at just under 100 MiB. We expect memory usage to grow linearly with the number of resources, but this has not yet been verified.
+We have profiled an invocation of `source.py` for ResourceList generation on a collection with 50000 resources, and the memory usage peaked at just under 100 MiB. We expect memory usage to grow linearly with the number of resources, but this has not yet been verified.
