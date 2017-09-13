@@ -31,13 +31,13 @@ As the document roots of many popular web servers (e.g., Tomcat, httpd) are owne
 
 If the script is unable to be run with elevated privileges, it can be invoked so that the target root directory of the files is not under the document root, as long as the output files are subsequently moved to the correct locations under the document root.
 
-# Target Audience and expected input
+# Target Audience and Input (Usage)
 
 The target audience (indented user) of the software is the administrator of a system that is to become a resourcesync hosting server, or the `cron` scheduling utility. For example usage, see https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes; for detailed usage, please download the software, install dependencies, and run `python3 source.py --help`.
 
-# Destination and expected output
+# Destination and Output
 
-The expected output of the software is:
+The output of the software is:
 - INFO-level logging to STDOUT
 - DEBUG-level logging to a file specified in the configuration
 - ResourceSync documents (files) created or updated
