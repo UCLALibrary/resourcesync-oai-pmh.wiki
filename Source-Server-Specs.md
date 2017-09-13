@@ -2,6 +2,8 @@ If you're generating ResourceSync documents, we recommend a server that conforms
 
 The generated ResourceSync documents may even be hosted on the same server as your OAI-PMH repository, although this is not a requirement; the choice is yours depending on what is possible and convenient for your institution. However, note that such a configuration requires shell access to said server, and may not possible with pre-rolled SaaS solutions such as Digital Commons.
 
+**All this said, we highly recommend using a dedicated server for reasons stated [here](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Further-Information-and-Considerations-for-Content-Providers#recommendations).**
+
 ## OS
 
 `rs_oaipmh_src.py` has only been tested on Linux-based operating systems, so use one of those for best results. The particular flavor shouldn't matter; we've tested on Ubuntu 16.04 and RHEL 6.9.
