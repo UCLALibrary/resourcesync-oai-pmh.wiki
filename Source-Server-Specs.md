@@ -1,5 +1,3 @@
-# Source Server Specs
-
 If you're generating ResourceSync documents, we recommend a server that conforms to the following guidelines. It can either be a new machine dedicated specifically for this project or it can be an existing machine that is already serving other purposes.
 
 The generated ResourceSync documents may be hosted on the same server as your OAI-PMH repository, although this is not a requirement; the choice is yours depending on what is possible and convenient for your institution. However, note that such a configuration requires shell access to said server, and may not possible with pre-rolled SaaS solutions such as Digital Commons.
