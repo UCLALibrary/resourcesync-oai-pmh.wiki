@@ -27,9 +27,11 @@ The software mostly depends on standard, widely-used Python modules available on
 
 ## Permissions
 
-As the document roots of many popular web servers (e.g., Tomcat, httpd) are owned by users with elevated privileges, the simplest use of this software is to run it with the privileges required to write ResourceSync document files directly to their final locations (i.e., under the server document root). The software does not accept incoming HTTP requests or any other kind of user input, and since it resides on the backend can only be invoked by either the system administrator or some scheduling utility such as `cron`, both who presumably are trustworthy.
+As the document roots of many popular web servers (e.g., Tomcat, httpd) are owned by users with elevated privileges, the simplest use of this software is to run it with the privileges required to write ResourceSync document files directly to their final locations (i.e., under the server document root).
 
-If the script is unable to be run with elevated privileges, it can be invoked so that the target root directory of the files is not under the document root, as long as the output files are subsequently moved to the correct locations under the document root.
+If the script is unable to be run with elevated privileges, it can be invoked so that the output files are written outside the document root, as long as the output files are subsequently moved to the correct locations under the document root.
+
+The software does not accept incoming HTTP requests or any other kind of user input, and since it resides on the backend can only be invoked by either the system administrator or some scheduling utility such as `cron`, both who presumably are trustworthy.
 
 # Target audience and input (Usage)
 
