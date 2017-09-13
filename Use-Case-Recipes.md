@@ -2,7 +2,7 @@ What follows outlines the intended use of the software.
 
 # Content provider (source)
 
-Each set of resources to be made available for discovery via ResourceSync needs to be processed with `rs_oaipmh_src.py`. Those resources must already made available for discovery in Dublin Core format via OAI-PMH over HTTP.
+Each set of resources to be made available for discovery via ResourceSync needs to be processed with `source.py`. Those resources must already made available for discovery in Dublin Core format via OAI-PMH over HTTP.
 
 As an example, assume the following scenario:
 - your OAI-PMH provider's base URL is `http://example.com/oai/provider` (an example request for which could be `http://example.com/oai/provider?verb=ListRecords&set=testcol&metadataPrefix=oai_dc`)
@@ -13,7 +13,7 @@ As an example, assume the following scenario:
 The very first time you process this collection, you will generate a [ResourceList](https://www.openarchives.org/rs/1.1/resourcesync#ResourceList) at `http://test.com/resourcesync/testcol/resourcelist_0000.xml` (or `http://test.com/resourcesync/testcol/resourcelist-index.xml`, [if more than 50000 records](https://www.openarchives.org/rs/1.1/resourcesync#ResourceListIndex)) by running:
 
 ```bash
-sudo python3 rs_oaipmh_src.py \
+sudo python3 source.py \
     single \
     http://test.com \
     apache \
@@ -28,7 +28,7 @@ ResourceList generation must happen exactly once per collection. If this was the
 Whenever changes are made to resources (records) in this collection, you need to create (or update) a [ChangeList](https://www.openarchives.org/rs/1.1/resourcesync#ChangeList) at `http://test.com/resourcesync/testcol/changelist_0000.xml` (or `http://test.com/resourcesync/testcol/changelist-index.xml`, [if more than 50000 changes have occurred](https://www.openarchives.org/rs/1.1/resourcesync#ChangeListIndex)) by running:
 
 ```bash
-sudo python3 rs_oaipmh_src.py \
+sudo python3 source.py \
     single \
     http://test.com \
     apache \
@@ -43,7 +43,7 @@ The only difference between the two preceding commands is the `strategy` paramet
 If you have many collections to generate ResourceSync documents for, you can use the `multi` subcommand for either ResourceList or ChangeList generation (or both) by passing it a CSV file containing the parameters for each collection (one row per collection):
 
 ```bash
-sudo python3 rs_oaipmh_src.py \
+sudo python3 source.py \
     multi \
     collections.csv
 ```
@@ -53,20 +53,21 @@ A couple points of clarification:
 - ChangeList generation may be scheduled regularly, with `cron` for example.
 - If you're hosting with either Tomcat 7 or Apache (httpd) 2 (with document roots set to `/usr/share/tomcat/webapps/default` and `/var/www/html`, respectively), you can use `tomcat` or `apache` for the `resourcesync-server-document-root` parameter; otherwise, you must explicitly specify the server's document root directory (e.g., for Tomcat 6, it would be `/usr/local/tomcat6/webapps/default`).
 - On OAI-PMH base URLs:
-  - Some institutions have a different base URL for different collections (e.g., `http://example.com/abc/oai/provider`, `http://example.com/def/oai/provider`, etc.), and `ListRecords` and `ListIdentifiers` requests may not require any `set` query paramater. In that case, when invoking `rs_oaipmh_src.py`:
+  - Some institutions have a different base URL for different collections (e.g., `http://example.com/abc/oai/provider`, `http://example.com/def/oai/provider`, etc.), and `ListRecords` and `ListIdentifiers` requests may not require any `set` query paramater. In that case, when invoking `source.py`:
     - If using `single` mode, the `--no-set-param` flag must be passed on the command line.
     - Otherwise (using `multi` mode), the `no-set-param` column for such collections must NOT be empty (put anything you want in the column, except a string containing a `,`).
-  - Otherwise, your institution has one base URL for all collections. When invoking `rs_oaipmh_src.py`:
+  - Otherwise, your institution has one base URL for all collections. When invoking `source.py`:
     - For `single` mode, the `--no-set-param` flag must NOT be passed on the command line.
     - For `multi` mode, the `no-set-param` column for each collection must be empty.
-- For full usage information: `python3 rs_oaipmh_src.py --help`.
+- For full usage information: `python3 source.py --help`.
 
 # Content aggregator (destination)
 
 > I want to populate a Solr index with OAI-PMH resources from one or more content providers. I want to use ResourceSync to do this. I have a local TinyDB instance at `/my/tiny/db.json` with one row per resource set (according to the schema) and a Solr index at `http://example.com/solr/resourcesync`. I want to update Solr every Sunday at 2 AM.
 
+Edit the config file to point to the DB and Solr index, and add this line to `/etc/crontab`:
 ```
 # /etc/crontab
 ...
-0 2 * * 0 root python3 rs-oaipmh-dest.py /my/tiny/db.json http://example.com/solr/resourcesync
+0 2 * * 0 root python3 destination.py
 ```
