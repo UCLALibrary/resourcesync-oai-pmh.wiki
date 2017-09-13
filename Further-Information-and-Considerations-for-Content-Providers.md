@@ -19,7 +19,7 @@ The software for content providers is structured in the following way:
 
 ## Recommendations
 
-Although we've done our best to mitigate any serious security issues and other bugs, the reality is that this software is to a large extent "experimental", its components built and maintained by a relatively small team of developers. **Therefore, we highly recommend spinning up a dedicated machine on which to run the software and to host the output files (ResourceSync documents).**
+Although we've done our best to mitigate any serious security issues and other bugs, the reality is that this software is to a large extent "experimental", its components built and maintained by a relatively small team of developers. **Therefore, in production environments, we highly recommend spinning up a dedicated machine on which to run the software and to host the output files (ResourceSync documents).**
 
 ## Dependencies
 
