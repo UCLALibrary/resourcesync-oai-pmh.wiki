@@ -44,15 +44,19 @@ The output of the software is:
 - INFO-level logging to STDOUT
 - DEBUG-level logging to a file specified in the configuration
 
-## ResourceSync documents
+## Validating ResourceSync documents
 
-In general, you should see the following files on your server after ResourceList generation if everything went well:
+After ResourceList generation, you should see the following files on your server if everything went well:
 - [SourceDescription](https://www.openarchives.org/rs/1.0.9/resourcesync#SourceDesc) at `https://example.edu/.well-known/resourcesync`.
 - for each collection:
   - [CapabilityList](https://www.openarchives.org/rs/1.0.9/resourcesync#CapabilityList) at `https://example.edu/resourcesync/:collectionID/capabilitylist.xml`.
   - [ResourceList](https://www.openarchives.org/rs/1.0.9/resourcesync#ResourceList) at `https://example.edu/resourcesync/:collectionID/resourcelist_0000## .xml`.
 
 After ChangeList generation for a collection, you'll also see a [ChangeList](https://www.openarchives.org/rs/1.0.9/resourcesync#ChangeList) at `https://example.edu/resourcesync/:collectionID/changelist_0000.xml`.
+
+### ResourceLists and ChangeLists
+
+In both of these documents, you should see a list of `<url><loc>` elements containing OAI-PMH GetRecord URLs. The URLs should be well-formed and, when dereferenced, return an OAI-PMH GetRecord response body.
 
 ## Debug log
 
