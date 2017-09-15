@@ -40,11 +40,21 @@ The target audience (indented user) of the software is the administrator of a sy
 # Destination and output
 
 The output of the software is:
+- ResourceSync documents (files) created or updated
 - INFO-level logging to STDOUT
 - DEBUG-level logging to a file specified in the configuration
-- ResourceSync documents (files) created or updated
 
-## Debug Log
+## ResourceSync documents
+
+In general, you should see the following files on your server after ResourceList generation if everything went well:
+- [SourceDescription](https://www.openarchives.org/rs/1.0.9/resourcesync#SourceDesc) at `https://example.edu/.well-known/resourcesync`.
+- for each collection:
+  - [CapabilityList](https://www.openarchives.org/rs/1.0.9/resourcesync#CapabilityList) at `https://example.edu/resourcesync/:collectionID/capabilitylist.xml`.
+  - [ResourceList](https://www.openarchives.org/rs/1.0.9/resourcesync#ResourceList) at `https://example.edu/resourcesync/:collectionID/resourcelist_0000## .xml`.
+
+After ChangeList generation for a collection, you'll also see a [ChangeList](https://www.openarchives.org/rs/1.0.9/resourcesync#ChangeList) at `https://example.edu/resourcesync/:collectionID/changelist_0000.xml`.
+
+## Debug log
 
 By default, the software writes INFO-level messages to standard output and DEBUG-level messages to a logfile at the path specified in `source_logging.ini`. Each invocation of `source.py` writes something like this to the logfile:
 ```
