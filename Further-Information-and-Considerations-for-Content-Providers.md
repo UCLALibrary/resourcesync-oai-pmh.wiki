@@ -43,3 +43,23 @@ The output of the software is:
 - INFO-level logging to STDOUT
 - DEBUG-level logging to a file specified in the configuration
 - ResourceSync documents (files) created or updated
+
+## Debug Log
+
+By default, the software writes INFO-level messages to standard output and DEBUG-level messages to a logfile at the path specified in `source_logging.ini`. Each invocation of `source.py` writes something like this to the logfile:
+```
+--- STARTING RUN ---
+
+Logging to /xxx/source.log
+...
+Configuration directory: /yyy/.config/rspub/core
+...
+Wrote sitemap zzz.xml
+...
+---  ENDING RUN  ---
+```
+
+The most useful information  for each invocation of the script is as follows:
+- "Logging to ..." - the location of the logfile
+- "Configuration directory: ..." - the location of the persistent configuration file for `py-resourcesync` (the primary third-party dependency). This file is useful to look at if you can't find the source description file, for example (it will be at ${description_dir}/.well-known/resourcesync).
+- "Wrote sitemap ..." - the location of each ResourceSync XML document that is written.
