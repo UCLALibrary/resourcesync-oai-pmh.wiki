@@ -16,7 +16,9 @@ In order to use the destination-side wrapper script, a local TinyDB instance sho
 | field name | type | description |
 | --- | --- | --- |
 | `collection_key` | string | unique identifier for the set of resources (collection) |
+| `collection_name` | string | human-readable name for the set of resources (collection) |
 | `institution_key` | string | unique identifier for the institution |
+| `institution_name` | string | human-readable name for the institution |
 | `resourcelist_uri` | string | URL of the collection's ResourceList (or ResourceListIndex) |
 | `changelist_uri` | string | URL of the collection's Changelist (or ChangeListIndex) |
 | `url_map_from` | string | portion of each resource's URL that should be mapped to a local filesystem path |
