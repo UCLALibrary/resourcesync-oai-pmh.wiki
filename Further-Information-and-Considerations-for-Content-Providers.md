@@ -75,5 +75,5 @@ Wrote sitemap zzz.xml
 
 The most useful information  for each invocation of the script is as follows:
 - "Logging to ..." - the location of the logfile
-- "Configuration directory: ..." - the location of the persistent configuration file for `py-resourcesync` (the primary third-party dependency). This file is useful to look at if you can't find the source description file, for example (it will be at ${description_dir}/.well-known/resourcesync).
+- "Configuration directory: ..." - the location of the persistent configuration file for `py-resourcesync` (the primary third-party dependency). This file is useful to look at if you can't find the source description file, for example (it will be at `${description_dir}/.well-known/resourcesync`).
 - "Wrote sitemap ..." - the location of each ResourceSync XML document that is written.
