@@ -27,7 +27,7 @@ The software mostly depends on standard, widely-used Python modules available on
 
 ## User permissions
 
-As the document roots of many popular web servers (e.g., Tomcat, httpd) are owned by users with elevated privileges, the simplest use of this software is to run it on the same machine where the web server resides. You may want to set up the user of the script so that they have special write privileges on the server document root.
+As the document roots of many popular web servers (e.g., Tomcat, httpd) are owned by users with elevated privileges, the simplest use of this software is to run it as a user with elevated privileges, or as a user with normal privileges except for special write privileges on the server document root.
 
 If the script is unable to be run with elevated privileges, it can be invoked so that the output files are written outside the document root, as long as those output files are subsequently moved to the correct locations under the document root.
 
