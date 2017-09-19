@@ -21,6 +21,6 @@ In order to use the destination-side wrapper script, a local TinyDB instance sho
 | `institution_name` | string | human-readable name for the institution |
 | `resourcelist_uri` | string | URL of the collection's ResourceList (or ResourceListIndex) |
 | `changelist_uri` | string | URL of the collection's Changelist (or ChangeListIndex) |
-| `url_map_from` | string | portion of each resource's URL that should be mapped to a local filesystem path |
-| `file_path_map_to` | string | local filesystem path where each resource will be put upon synchronization |
-| `new` | boolean | whether or not a baseline synchronization has been performed on the collection |
+| `oaipmh_base_url` | string | the base URL used for OAI-PMH requests for the resources in the collection |
+| `sync_dir` | string | base directory on the local filesystem for synchronized files; will contain directories for each institution containing directories for each collection |
+| `new` | boolean | whether or not a baseline synchronization has yet been performed on the collection |
