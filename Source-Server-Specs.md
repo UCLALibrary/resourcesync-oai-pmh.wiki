@@ -42,7 +42,7 @@ If you have more fine-grained information about your collections, use this formu
 ) * <NUM_BYTES_PER_RESOURCE_AVG>
 
 where:
-- *<NUM_BYTES_PER_RESOURCE>* is the average number of bytes per resource,
+- *<NUM_BYTES_PER_RESOURCE_AVG>* is the average number of bytes per resource,
 - *<NUM_RESOURCES_COLLECTION_i>* is the number of resources that *collection<sub>i</sub>* has when its ResourceList is generated for the first (and only) time, and
 - *<NUM_ANTICIPATED_CHANGES_COLLECTION_i>* is the number of total anticipated changes (create/update/delete) for this collection from the time the ResourceList is generated until the end of time.
 
