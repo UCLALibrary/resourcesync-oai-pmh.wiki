@@ -21,7 +21,7 @@ Our first test collection's ResourceList and ChangeList (containing 5000 entries
 
 If you are able to estimate the average number of resources per collection and the average number of anticipated changes per collection, use this formula to calculate your institution's requirements:
 
-*<MIN_NUM_OF_BYTES>* = (*<NUM_RESOURCES_COLLECTION_AVG>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_AVG>*) * *<NUM_COLLECTIONS>* * 300 B
+*<MIN_NUM_OF_BYTES>* = (*<NUM_RESOURCES_COLLECTION_AVG>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_AVG>*) * *<NUM_COLLECTIONS>* * <NUM_BYTES_PER_RESOURCE_AVG>
 
 ### A Closer Estimate
 
@@ -39,9 +39,10 @@ If you have more fine-grained information about your collections, use this formu
 
 &nbsp;&nbsp;(*<NUM_RESOURCES_COLLECTION_N>* + *<NUM_ANTICIPATED_CHANGES_COLLECTION_N>*)
 
-) * 300 B
+) * <NUM_BYTES_PER_RESOURCE_AVG>
 
 where:
+- *<NUM_BYTES_PER_RESOURCE>* is the average number of bytes per resource,
 - *<NUM_RESOURCES_COLLECTION_i>* is the number of resources that *collection<sub>i</sub>* has when its ResourceList is generated for the first (and only) time, and
 - *<NUM_ANTICIPATED_CHANGES_COLLECTION_i>* is the number of total anticipated changes (create/update/delete) for this collection from the time the ResourceList is generated until the end of time.
 
