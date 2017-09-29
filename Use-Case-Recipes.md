@@ -10,6 +10,8 @@ As an example, assume the following scenario:
 - you will host the ResourceSync documents at `http://test.com` with the Apache 2 HTTP Server
 - you want the ResourceSync documents for this collection to be created under `http://test.com/resourcesync/testcol/` (for example, as `http://test.com/resourcesync/testcol/capabilitylist.xml`, `http://test.com/resourcesync/testcol/resourcelist_0000.xml`, `http://test.com/resourcesync/testcol/changelist_0000.xml`, etc.)
 
+## Generating a single ResourceList
+
 The very first time you process this collection, you will generate a [ResourceList](https://www.openarchives.org/rs/1.1/resourcesync#ResourceList) at `http://test.com/resourcesync/testcol/resourcelist_0000.xml` (or `http://test.com/resourcesync/testcol/resourcelist-index.xml`, [if more than 50000 records](https://www.openarchives.org/rs/1.1/resourcesync#ResourceListIndex)) by running:
 
 ```bash
@@ -24,6 +26,8 @@ sudo python3 source.py \
 ```
 
 ResourceList generation must happen exactly once per collection. If this was the first time that your institution generated a ResourceList for any of its collections, a SourceDescription will be created at `http://test.com/.well-known/resourcesync`. In any case, a CapabilityList (with a `<url>` entry pointing to the new ResourceList) will be created at `http://test.com/resourcesync/testcol/capabilitylist.xml`, and a `<url>` entry pointing to the new ChangeList will be added to the SourceDescription.
+
+## Generating a single ChangeList
 
 Whenever changes are made to resources (records) in this collection, you need to create (or update) a [ChangeList](https://www.openarchives.org/rs/1.1/resourcesync#ChangeList) at `http://test.com/resourcesync/testcol/changelist_0000.xml` (or `http://test.com/resourcesync/testcol/changelist-index.xml`, [if more than 50000 changes have occurred](https://www.openarchives.org/rs/1.1/resourcesync#ChangeListIndex)) by running:
 
@@ -40,6 +44,8 @@ sudo python3 source.py \
 
 The only difference between the two preceding commands is the `strategy` parameter (`resourcelist` vs. `inc_changelist`). ChangeList generation can occur any number of times for each collection. The first time that a ChangeList is generated for a collection, a `<url>` entry pointing to that ChangeList is added to the collection's CapabilityList.
 
+## Generating multiple documents at a time
+
 If you have many collections to generate ResourceSync documents for, you can use the `multi` subcommand for either ResourceList or ChangeList generation (or both) by passing it a CSV file containing the parameters for each collection (one row per collection):
 
 ```bash
@@ -47,6 +53,8 @@ sudo python3 source.py \
     multi \
     collections.csv
 ```
+
+## Summary
 
 A couple points of clarification:
 - ResourceList generation must happen exactly ONCE per collection. Otherwise, a destination may remain permanently out of sync with the source! If this happens by accident, you must contact the content aggregator institution immediately in order to bring things back into sync.
