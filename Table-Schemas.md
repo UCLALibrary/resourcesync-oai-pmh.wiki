@@ -2,7 +2,7 @@
 
 In order to use the `multi` sub-command, add a row for each collection to the template `source_collections.csv`. For a description of what should go in each field, see the "positional arguments" and "optional arguments" sections of the following command's output:
 ```bash
-python3 source.py multi --help
+python3 source.py single --help
 ```
 
 Also, note the following:
