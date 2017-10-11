@@ -25,7 +25,7 @@ sudo python3 source.py \
     testcol
 ```
 
-ResourceList generation must happen exactly once per collection. If this was the first time that your institution generated a ResourceList for any of its collections, a SourceDescription will be created at `http://test.com/.well-known/resourcesync`. In any case, a CapabilityList (with a `<url>` entry pointing to the new ResourceList) will be created at `http://test.com/resourcesync/testcol/capabilitylist.xml`, and a `<url>` entry pointing to the new ChangeList will be added to the SourceDescription.
+ResourceList generation must happen exactly once per collection. If this was the first time that your institution generated a ResourceList for any of its collections, a SourceDescription will be created at `http://test.com/.well-known/resourcesync`. In any case, a new CapabilityList (with a `<url>` entry pointing to the new ResourceList) will be created at `http://test.com/resourcesync/testcol/capabilitylist.xml`, and a `<url>` entry pointing to the new CapabilityList will be added to the SourceDescription.
 
 ## Generating a single ChangeList
 
