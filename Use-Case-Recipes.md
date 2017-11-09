@@ -46,7 +46,7 @@ The only difference between the two preceding commands is the `strategy` paramet
 
 ## Generating multiple documents at a time
 
-If you have many collections to generate ResourceSync documents for, you can use the `multi` subcommand for either ResourceList or ChangeList generation (or both) by passing it a CSV file containing the parameters for each collection (one row per collection):
+If you have many collections to generate ResourceSync documents for, you can use the `multi` subcommand for either ResourceList or ChangeList generation (or both) by passing it a CSV file containing the parameters for each collection [constructed according to the schema described here](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Table-Schemas#content-provider-source) (one row per collection):
 
 ```bash
 sudo python3 source.py \
