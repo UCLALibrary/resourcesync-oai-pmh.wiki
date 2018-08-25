@@ -1,4 +1,4 @@
-# High-level architecture
+# I. High-level architecture
 
 The software for content providers is structured in the following way:
 - `source.py` - a single Python script with dependencies, the majority of which are installed via Pip
@@ -6,7 +6,7 @@ The software for content providers is structured in the following way:
 - `source.ini` - general configuration options for the script
 - `source_logging.ini` - logging configuration options
 
-# High-level description
+# II. High-level description
 
 `source.py` does the following, in order:
 - Read config (`*.ini`) files and process command-line arguments
@@ -15,17 +15,17 @@ The software for content providers is structured in the following way:
 - Write ResourceSync document files (e.g., SourceDescription, CapabilityList, ResourceList, ChangeList) to the local filesystem at the locations specified by command-line arguments
 - Write log file at the location specified by `source_logging.ini`, and log to STDOUT
 
-# Security considerations
+# III. Security considerations
 
-## Recommendations
+## A. Recommendations
 
 Although we've done our best to mitigate any serious security issues and other bugs, the reality is that this software is to a large extent "experimental", its components built and maintained by a relatively small team of developers. **Therefore, in production environments with "mission-critical" services, we highly recommend spinning up a dedicated machine on which to run the software and to host the output files (ResourceSync documents).**
 
-## Software dependencies
+## B. Software dependencies
 
 The software mostly depends on standard, widely-used Python modules available on PyPI. The only exception is the primary dependency (py-resourcesync), developed primarily by software developers at LANL. There are numerous tests written for py-resourcesync, which is open sourced here: https://github.com/resourcesync/py-resourcesync.
 
-## User permissions
+## C. User permissions
 
 As the document roots of many popular web servers (e.g., Tomcat, httpd) are owned by users with elevated privileges, the simplest use of this software is to run it as a user with elevated privileges, or as a user with normal privileges except for special write privileges on the server document root.
 
@@ -33,18 +33,18 @@ If the script is unable to be run with elevated privileges, it can be invoked so
 
 The software does not accept incoming HTTP requests or any other kind of user input, and since it resides on the back-end can only be invoked by either the system administrator or some scheduling utility such as `cron`, both who presumably are trustworthy.
 
-# Target audience and input (Usage)
+# IV. Target audience and input (Usage)
 
 The target audience (indented user) of the software is the administrator of a system that is to become a ResourceSync hosting server, or the `cron` scheduling utility. For example usage, see https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes; for detailed usage, please download the software, install dependencies, and run `python3 source.py --help`.
 
-# Destination and output
+# V. Destination and output
 
 The output of the software is:
 - ResourceSync documents (files) created or updated
 - INFO-level logging to STDOUT
 - DEBUG-level logging to a file specified in the configuration
 
-## Validating ResourceSync documents
+## A. Validating ResourceSync documents
 
 After ResourceList generation, you should see the following files on your server if everything went well:
 - [SourceDescription](https://www.openarchives.org/rs/1.0.9/resourcesync#SourceDesc) at `https://example.edu/.well-known/resourcesync`.
@@ -62,7 +62,7 @@ In both of these documents, you should see a list of `<url><loc>` elements conta
 
 SourceDescriptions, CapabilityLists, ResourceLists, and ChangeLists should all be served with `Content-Type: text/xml`. If you are using Amazon S3 to host these files, you may need to specify this explicitly.
 
-## Debug log
+## B. Debug log
 
 By default, the software writes INFO-level messages to standard output and DEBUG-level messages to a logfile at the path specified in `source_logging.ini`. Each invocation of `source.py` writes something like this to the logfile:
 ```
