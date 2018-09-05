@@ -54,11 +54,18 @@ After ResourceList generation, you should see the following files on your server
 
 After ChangeList generation for a collection, you'll also see a [ChangeList](https://www.openarchives.org/rs/1.0.9/resourcesync#ChangeList) at `https://example.edu/resourcesync/:collectionID/changelist_0000.xml`.
 
-### ResourceLists and ChangeLists
+### 1. `/.well-known/resourcesync`
+
+Per the ResourceSync specification, [putting the SourceDescription at the suggested well-known URI `/.well-known/resourcesync` is not required](https://www.openarchives.org/rs/1.1/resourcesync#wellknown). However, it is a good idea to put it there for interoperability and future-proofing:
+- The concept of "well-known" URIs was established by [RFC 5785](https://tools.ietf.org/html/rfc5785) in order to reserve URIs for (and thus facilitate discovery of) site-wide metadata, such as that offered by ResourceSync's capabilities
+- ResourceSync's well-known URI is [registered with IANA](https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml), and thus `/.well-known/resourcesync` is effectively a URI reserved for the ResourceSync SourceDescription
+- As ResourceSync becomes more widely adopted and more clients become interested in a server's ResourceSync capabilities, servers with their ResourceSync SourceDescription accessible via `/.well-known/resourcesync` will be more easily discoverable
+
+### 2. ResourceLists and ChangeLists
 
 In both of these documents, you should see a list of `<url><loc>` elements containing OAI-PMH GetRecord URLs. The URLs should be well-formed and, when dereferenced, return an OAI-PMH GetRecord response body.
 
-### Media Types
+### 3. Media Types
 
 SourceDescriptions, CapabilityLists, ResourceLists, and ChangeLists should all be served with `Content-Type: text/xml`. If you are using Amazon S3 to host these files, you may need to specify this explicitly.
 
