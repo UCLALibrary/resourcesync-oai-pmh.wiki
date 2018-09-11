@@ -1,6 +1,10 @@
-Welcome to the resourcesync-oai-pmh wiki!
+Welcome to the resourcesync-oai-pmh wiki! Head over to [Technical Prerequisites for Member Institution Participation](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Technical-Prerequisites-for-Member-Institution-Participation) to find out how to participate in PRL.
 
-- See [Source Server Specs](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Source-Server-Specs) for specifications of the server that content providers will use to make their resources discover-able via ResourceSync.
-- See [Table Schemas](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Table-Schemas) for some info on setting up 1) the source-side CSV file for running `multi` commands (optional) and 2) the destination-side database.
-- See [Use Case Recipes](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes) for example usage of this software.
-- See [Further Information and Considerations for Content Providers](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Further-Information-and-Considerations-for-Content-Providers) if you are a content provider.
+Additional information:
+
+- [Source Server Specs](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Source-Server-Specs): specifications of the server that content providers will use to make their resources discover-able via ResourceSync.
+- [Table Schemas](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Table-Schemas): info on setting up
+    - the source-side CSV file for running `multi` commands (optional), and
+    - the destination-side database.
+- [Use Case Recipes](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Use-Case-Recipes): example usage of this software.
+- [Further Information and Considerations for Content Providers](https://github.com/UCLALibrary/resourcesync-oai-pmh/wiki/Further-Information-and-Considerations-for-Content-Providers): detailed information for content providers.
