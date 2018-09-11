@@ -5,4 +5,4 @@ In order for member institutions to ready themselves for participation, they nee
 3. Ensure that UCLA Library has access via HTTP GET to all of the URLs found in the generated ResourceSync documents (typically, the resource at "/.well-known/resourcesync", as well as all the resources under "/resourcesync" and all the URLs found in the generated ResourceLists and ChangeLists). **Please contact dlp@library.ucla.edu for more information, including which hosts should be allowed access.**
 4. Point UCLA Library to their:
     1. ResourceSync source description URL (e.g., http://prrlapython-source.library.ucla.edu/.well-known/resourcesync)
-    2. OAI-PMH endpoint URL, found in the `baseURL` tag in their institution's OAI-PMH "Identify" request: https://www.openarchives.org/OAI/openarchivesprotocol.html#Identify (e.g., http://digital2.library.ucla.edu/oai2_0.do)
+    2. OAI-PMH endpoint URL, found in the `baseURL` tag in their institution's [OAI-PMH "Identify" request](https://www.openarchives.org/OAI/openarchivesprotocol.html#Identify):  (e.g., http://digital2.library.ucla.edu/oai2_0.do)
